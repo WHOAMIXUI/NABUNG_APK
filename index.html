@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#10B981">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>Nabung Poket</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -197,6 +201,7 @@ function boot(){try{firebase.initializeApp(firebaseConfig);auth=firebase.auth();
  render();
  auth.onAuthStateChanged(function(u){ready=true;if(!u){U=null;loaded=false;render();return}U=u;setCS("⏳");loadCloud()});
  window.addEventListener("online",function(){if(U&&!loaded)loadCloud()})}
+if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
 boot();
 </script>
 </body>
