@@ -11,63 +11,78 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#EAF6F0;--card:#ffffffe6;--card2:#f0f7f3;--bd:#d3e8dd;--tx:#0b1411;--mut:#5d7068;--em:#10B981;--em2:#34D399;--ink:#060B09;--dan:#F43F5E;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#060B09;--card:#101D19e6;--card2:#0B1411;--bd:#1F362E;--tx:#eaf5f0;--mut:#8aa399}}
-:root[data-theme="dark"]{--bg:#060B09;--card:#101D19e6;--card2:#0B1411;--bd:#1F362E;--tx:#eaf5f0;--mut:#8aa399}
+:root{--bg:#e8f5ef;--card:#ffffff;--card2:#eff6f2;--bd:#dfeae4;--tx:#10201b;--mut:#64796f;--em:#128f74;--em2:#34D399;--ink:#04130d;--dan:#e5484d;--sh:0 8px 24px #1a5a4616;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#07100d;--card:#101c18;--card2:#0b1411;--bd:#1d332b;--tx:#e9f5ef;--mut:#8ba69a;--em:#34d399;--sh:0 8px 24px #0007}}
+:root[data-theme="dark"]{--bg:#07100d;--card:#101c18;--card2:#0b1411;--bd:#1d332b;--tx:#e9f5ef;--mut:#8ba69a;--em:#34d399;--sh:0 8px 24px #0007}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{background:var(--bg);color:var(--tx);font-family:"Plus Jakarta Sans",system-ui,sans-serif}
-body{max-width:520px;margin:0 auto;min-height:100vh;padding:0 14px 120px;position:relative}
-body::before{content:"";position:fixed;top:-80px;right:-60px;width:260px;height:260px;border-radius:50%;background:#10B98133;filter:blur(60px);z-index:-1}
+body{max-width:520px;margin:0 auto;min-height:100vh;padding:0 14px 135px;position:relative}
+body::before,body::after{content:"";position:fixed;width:300px;height:300px;border-radius:50%;filter:blur(80px);z-index:-1}
+body::before{top:-100px;right:-80px;background:#34d39940}body::after{bottom:60px;left:-120px;background:#14b8a62e}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .mono{font-family:"JetBrains Mono",monospace}
-header{display:flex;justify-content:space-between;align-items:center;padding:14px 2px 10px}
-.logo{width:38px;height:38px;border-radius:14px;background:linear-gradient(135deg,var(--em),var(--em2));color:var(--ink);display:grid;place-items:center;font-weight:800;font-size:17px}
-.hl{display:flex;gap:10px;align-items:center}.hl h2{font-size:16px}.hl p{font-size:12px;color:var(--em);font-weight:700}
-.chip{padding:6px 10px;border-radius:99px;background:#f59e0b26;border:1px solid #f59e0b55;color:#d98a06;font-size:12px;font-weight:700}
-.ib{width:36px;height:36px;border-radius:50%;background:var(--card);border:1px solid var(--bd);font-size:15px}
-.pills{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.pills::-webkit-scrollbar{display:none}
-.pill{flex:none;text-align:left;padding:9px 13px;border-radius:16px;background:var(--card);border:1px solid var(--bd)}
-.pill b{display:block;font-size:12px}.pill span{font-size:11.5px;color:var(--em);font-weight:700}
-.pill.on{background:var(--em);border-color:var(--em2);color:var(--ink)}.pill.on span{color:#073b2a}
-.pill.add{border:1px dashed var(--em);color:var(--em);font-size:12px;font-weight:700;background:none}
-.hero{margin:12px 0;padding:18px;border-radius:26px;color:#fff;background:linear-gradient(135deg,#059669,#0f766e 55%,#0B1411);box-shadow:0 14px 30px #05966933;border:1px solid #34d39940}
-.hero .t{display:flex;justify-content:space-between;align-items:flex-start}
-.tag{font-size:11px;font-weight:800;letter-spacing:.06em;background:#ffffff26;padding:3px 8px;border-radius:7px}
-.hero h3{font-size:16px;margin-top:6px}.hero .pc{font-size:22px;font-weight:800;color:#a7f3d0}
-.big{font-size:26px;font-weight:800;margin-top:10px}.sm{font-size:12px;color:#bbf7d0}
-.stack{display:flex;gap:2px;height:12px;padding:2px;border-radius:99px;background:#0006;margin:10px 0 8px;overflow:hidden}.stack i{display:block;height:100%;border-radius:99px}
-.leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;color:#d1fae5;margin-bottom:12px}.leg s{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;text-decoration:none}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.bw{padding:11px;border-radius:14px;background:#fff;color:var(--ink);font-weight:800;font-size:13px}.bg{padding:11px;border-radius:14px;background:#ffffff26;border:1px solid #fff4;color:#fff;font-weight:800;font-size:13px}
-h4{font-size:15px;margin:14px 2px 2px}.sub{font-size:12px;color:var(--mut);margin:0 2px 8px}
-.pos{display:block;width:100%;text-align:left;padding:15px;margin-bottom:10px;border-radius:24px;background:var(--card);border:1px solid var(--bd)}
-.pr{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.pl{display:flex;gap:11px;align-items:center;min-width:0}
-.em{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;font-size:21px;flex:none}
-.pos h5{font-size:15px;font-weight:800}.por{font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;background:var(--bd);margin-left:5px}
-.mut{font-size:12px;color:var(--mut)}
-.setor{padding:6px 10px;border-radius:12px;background:#10b98126;color:var(--em);font-size:12px;font-weight:800}
-.bar{height:8px;border-radius:9px;background:var(--bd);overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;border-radius:9px}
-.ft{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);padding-top:9px;border-top:1px solid var(--bd)}.ft b{color:var(--em)}
-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));width:calc(100% - 28px);max-width:492px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:6px;border-radius:26px;background:var(--card);backdrop-filter:blur(14px);border:1px solid var(--bd);box-shadow:0 10px 30px #0003;z-index:5}
-nav button{padding:8px 0;border-radius:20px;font-size:12px;color:var(--mut);font-weight:600}nav button span{display:block;font-size:18px}nav .on{background:var(--em);color:var(--ink);font-weight:800}
-.card{padding:16px;border-radius:24px;background:var(--card);border:1px solid var(--bd);margin-bottom:12px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:16px 2px 12px}
+.hl{display:flex;gap:11px;align-items:center;min-width:0}
+.av{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px;background:linear-gradient(135deg,#4f6bed,#8b5cf6 55%,#14b8a6);box-shadow:0 0 0 4px #34d39933,0 6px 16px #6366f155}
+.tt{min-width:0}.tt h2{font-size:18px;line-height:1.2}.tot{font-size:12.5px;color:var(--em);font-weight:700;margin-top:1px}
+.acct{font-size:12.5px;color:var(--mut);font-weight:600;margin-top:2px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:48vw}
+.ib{position:relative;width:40px;height:40px;border-radius:50%;background:#10b9811f;color:var(--em);font-size:18px;display:grid;place-items:center;flex:none}
+.ib svg{width:20px;height:20px}
+.bd{position:absolute;top:-4px;right:-5px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#f59e0b;color:#fff;font:800 11px "Plus Jakarta Sans",sans-serif;display:grid;place-items:center}
+.pills{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}.pills::-webkit-scrollbar{display:none}
+.pill{flex:none;text-align:left;padding:10px 14px;border-radius:18px;background:var(--card);box-shadow:var(--sh);border:1px solid var(--bd)}
+.pill b{display:block;font-size:12.5px}.pill span{font-size:12px;color:var(--em);font-weight:700}
+.pill.on{background:linear-gradient(135deg,#1fa58c,#117a69);color:#fff;border-color:transparent}.pill.on span{color:#c9f7e8}
+.pill.add{border:1.5px dashed var(--em);color:var(--em);font-size:12.5px;font-weight:700;background:none;box-shadow:none}
+.hero{position:relative;overflow:hidden;margin:10px 0 6px;padding:20px 18px 18px;border-radius:30px;color:#fff;background:radial-gradient(120% 90% at 85% 0%,#2fb59c55,transparent 60%),linear-gradient(150deg,#10806f,#0a5a53 55%,#083f3d);border:1px solid #ffffff2e;box-shadow:0 18px 36px #0a5a5340,inset 0 1px 0 #ffffff33}
+.hr1{display:flex;justify-content:space-between;align-items:center}
+.tag{font-size:12px;font-weight:800;letter-spacing:.04em;background:#ffffff26;padding:4px 10px;border-radius:9px}
+.hero h3{font-size:19px;font-weight:800;margin:10px 0 12px}
+.pc{font-size:22px;font-weight:800;color:#b8f5df}
+.hm{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.big{font-size:27px;font-weight:800;letter-spacing:-.5px;margin:3px 0}
+.sm{font-size:12.5px;color:#c6efe2}
+.ringw{flex:none;width:108px;height:108px}
+.stack{display:flex;gap:3px;height:12px;padding:2px;border-radius:99px;background:#00000040;margin:8px 0 10px;overflow:hidden}.stack i{display:block;height:100%;border-radius:99px}
+.leg{display:flex;flex-wrap:wrap;gap:5px 12px;font-size:12.5px;color:#dbf5ec;margin-bottom:14px}.leg s{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;text-decoration:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gb{padding:13px;border-radius:18px;background:#ffffff1f;border:1px solid #ffffff3a;color:#fff;font-weight:800;font-size:14px}
+h4{font-size:16px;margin:16px 2px 2px}.sub{font-size:12.5px;color:var(--mut);margin:0 2px 10px}.mut{font-size:12.5px;color:var(--mut)}
+.pos{display:block;width:100%;text-align:left;padding:16px;margin-bottom:12px;border-radius:26px;background:var(--card);border:1px solid var(--bd);box-shadow:var(--sh)}
+.pr{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.pl{display:flex;gap:12px;align-items:center;min-width:0}
+.em{width:50px;height:50px;border-radius:17px;display:grid;place-items:center;font-size:27px;flex:none}
+.pos h5{font-size:16px;font-weight:800;display:inline}
+.por{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--card2);color:var(--mut);margin-left:6px;vertical-align:middle}
+.tg{font-size:13px;color:var(--mut);margin-top:4px}
+.setor{padding:9px 15px;border-radius:99px;background:linear-gradient(135deg,#2aa58f,#13806f);color:#fff;font-size:13px;font-weight:800;box-shadow:0 6px 14px #13806f44;flex:none}
+.tk{display:flex;justify-content:space-between;align-items:flex-end;margin-top:14px}
+.tk small{font-size:13px;color:var(--mut)}.tk b{font-size:20px}.pcs{font-size:14px;color:var(--em);font-weight:800}
+.bar{height:10px;border-radius:9px;background:var(--bd);overflow:hidden;margin:10px 0 12px}.bar i{display:block;height:100%;border-radius:9px}
+.ft{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);padding-top:11px;border-top:1px solid var(--bd)}.ft b{color:var(--em)}
+.lk{display:flex;justify-content:center;gap:34px;padding:8px 0 6px;font-size:13.5px;color:var(--mut)}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));width:calc(100% - 28px);max-width:492px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px;border-radius:30px;background:var(--card);border:1px solid var(--bd);box-shadow:0 14px 34px #0a3d3030;z-index:5}
+nav button{position:relative;height:52px;border-radius:22px;font-size:13.5px;font-weight:700;color:var(--mut);display:flex;align-items:flex-end;justify-content:center;padding-bottom:9px}
+nav button span{position:absolute;top:-30px;left:50%;transform:translateX(-50%);font-size:40px;line-height:1;filter:drop-shadow(0 6px 6px #0003);transition:transform .2s}
+nav .on{background:linear-gradient(135deg,#25a78f,#13806f);color:#fff;box-shadow:0 8px 18px #13806f55}nav .on span{transform:translateX(-50%) scale(1.15)}
+.card{padding:16px;border-radius:24px;background:var(--card);border:1px solid var(--bd);box-shadow:var(--sh);margin-bottom:12px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-top:12px}.g3 div{background:var(--card2);border-radius:16px;padding:10px 4px}.g3 small{display:block;font-size:11.5px;color:var(--mut)}.g3 b{font-size:13px}
-.pri{width:100%;padding:14px;border-radius:18px;background:linear-gradient(90deg,var(--em),#14b8a6);color:var(--ink);font-weight:800;font-size:14px;box-shadow:0 8px 20px #10b98133}
-.out{padding:14px;border-radius:18px;background:var(--card);border:1px solid var(--bd);color:var(--dan);font-weight:800;font-size:13px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-top:12px}.g3 div{background:var(--card2);border-radius:16px;padding:10px 4px}.g3 small{display:block;font-size:12px;color:var(--mut)}.g3 b{font-size:13px}
+.chip{padding:6px 11px;border-radius:99px;background:#f59e0b26;border:1px solid #f59e0b55;color:#d98a06;font-size:12px;font-weight:700}
+.pri{width:100%;padding:15px;border-radius:18px;background:linear-gradient(135deg,#2aa58f,#13806f);color:#fff;font-weight:800;font-size:14px;box-shadow:0 8px 20px #13806f44}
+.out{padding:15px;border-radius:18px;background:var(--card);border:1px solid var(--bd);color:var(--dan);font-weight:800;font-size:13px}
 .sim{padding:15px;border-radius:24px;background:#10b9811a;border:1px solid #10b98140;margin-bottom:12px}
-input[type=range]{width:100%;margin:10px 0;accent-color:#10B981}
-.h{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;margin-bottom:8px;border-radius:18px;background:var(--card);border:1px solid var(--bd)}
-.ar{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;font-weight:800;margin-right:10px}
+input[type=range]{width:100%;margin:10px 0;accent-color:#13806f}
+.h{display:flex;justify-content:space-between;align-items:center;padding:12px;margin-bottom:8px;border-radius:18px;background:var(--card);border:1px solid var(--bd)}
+.ar{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-weight:800;margin-right:10px}
 #md{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:20}
 #sh{width:100%;max-width:520px;max-height:92vh;overflow:auto;background:var(--bg);border:1px solid var(--bd);border-radius:28px 28px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom,0px))}
-label{display:block;font-size:12px;font-weight:700;color:var(--mut);margin:11px 0 5px}
-input,select{width:100%;padding:12px 13px;border-radius:14px;border:1px solid var(--bd);background:var(--card2);color:var(--tx);font:inherit;font-size:14px;font-weight:600}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:4px;border-radius:16px;background:var(--card2);margin:12px 0}.seg button{padding:9px;border-radius:12px;font-size:13px;font-weight:800;color:var(--mut)}.seg .on{background:var(--em);color:var(--ink)}
-.ico{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.ico button{height:40px;border-radius:12px;background:var(--card2);font-size:19px;border:2px solid transparent}.ico .on{border-color:var(--em)}
-.qs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}.qs button{padding:8px 0;border-radius:12px;background:#10b9811a;color:var(--em);font-size:12px;font-weight:800}
+label{display:block;font-size:12.5px;font-weight:700;color:var(--mut);margin:12px 0 5px}
+input,select{width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-size:14px;font-weight:600}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:4px;border-radius:16px;background:var(--card2);margin:12px 0}.seg button{padding:10px;border-radius:12px;font-size:13px;font-weight:800;color:var(--mut)}.seg .on{background:linear-gradient(135deg,#2aa58f,#13806f);color:#fff}
+.ico{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.ico button{height:46px;border-radius:14px;background:var(--card);font-size:22px;border:2px solid var(--bd)}.ico .on{border-color:var(--em)}
+.qs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}.qs button{padding:9px 0;border-radius:12px;background:#10b9811a;color:var(--em);font-size:12.5px;font-weight:800}
 .empty{text-align:center;padding:34px 20px;color:var(--mut);font-size:13px}
-#toast{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:var(--em);color:var(--ink);font-size:12.5px;font-weight:800;padding:9px 16px;border-radius:99px;z-index:30;display:none;max-width:92%;text-align:center}
+#toast{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:#0f7a68;color:#fff;font-size:13px;font-weight:800;padding:10px 18px;border-radius:99px;z-index:30;display:none;max-width:92%;text-align:center;box-shadow:0 8px 20px #0004}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -79,7 +94,7 @@ input,select{width:100%;padding:12px 13px;border-radius:14px;border:1px solid va
 <div id="md" onclick="if(event.target===this)cm()"><div id="sh"></div></div>
 <div id="toast"></div>
 <script>
-var T=[{id:"emerald",e:"💸",c:"#10B981",c2:"#2dd4bf"},{id:"amber",e:"🏧",c:"#F59E0B",c2:"#fb923c"},{id:"cyan",e:"💼",c:"#06B6D4",c2:"#3b82f6"},{id:"purple",e:"🛵",c:"#A855F7",c2:"#6366f1"},{id:"rose",e:"🛡️",c:"#F43F5E",c2:"#ec4899"},{id:"lime",e:"✈️",c:"#84CC16",c2:"#22c55e"}];
+var T=[{id:"emerald",e:"💵",c:"#10B981",c2:"#2dd4bf"},{id:"amber",e:"🏧",c:"#F59E0B",c2:"#fb923c"},{id:"cyan",e:"💼",c:"#06B6D4",c2:"#3b82f6"},{id:"purple",e:"🛵",c:"#A855F7",c2:"#6366f1"},{id:"rose",e:"🛡️",c:"#F43F5E",c2:"#ec4899"},{id:"lime",e:"✈️",c:"#84CC16",c2:"#22c55e"},{id:"blue",e:"🏠",c:"#3B82F6",c2:"#6366f1"},{id:"pink",e:"💍",c:"#EC4899",c2:"#f472b6"}];
 function tm(id){return T.find(function(t){return t.id===id})||T[0]}
 function iso(d){return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)}
 var TODAY=iso(new Date()),uid=function(){return Math.random().toString(36).slice(2,9)};
@@ -88,8 +103,10 @@ function seed(){var s=null;try{s=JSON.parse(localStorage.getItem("nabungpoket"))
 return{cur:"",pk:[]}}
 var D=seed(),tab="poket",det=null,txS=null,cpm="pos",cth="emerald";
 function sv(){try{localStorage.setItem("nabungpoket",JSON.stringify(D))}catch(e){}cloudSave()}
-function rp(n){return "Rp"+Math.round(n).toLocaleString("id-ID")}
-function jt(n){return n>=1e6?"Rp"+(Math.round(n/1e5)/10)+" Jt":n>=1e3?"Rp"+Math.round(n/1e3)+" rb":rp(n)}
+var HID=false;try{HID=localStorage.getItem("np-hide")==="1"}catch(e){}
+function rp(n){return HID?"Rp•••••":"Rp"+Math.round(n).toLocaleString("id-ID")}
+function eye(){HID=!HID;try{localStorage.setItem("np-hide",HID?"1":"0")}catch(e){}render()}
+function jt(n){if(HID)return "Rp•••";return n>=1e6?"Rp"+String(Math.round(n/1e5)/10).replace(".",",")+" Jt":n>=1e3?"Rp"+Math.round(n/1e3)+" rb":rp(n)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function sd(s){return s.h.reduce(function(a,x){return a+(x.t==="in"?x.a:-x.a)},0)}
 function pt(p){var s=0,t=0;p.items.forEach(function(i){s+=sd(i);t+=i.target});return{s:s,t:t,pc:t?Math.min(100,Math.round(s/t*100)):0,k:Math.max(0,t-s)}}
@@ -104,8 +121,9 @@ function toast(m){var t=document.getElementById("toast");t.textContent=m;t.style
 function theme(){var r=document.documentElement,c=r.getAttribute("data-theme"),dk=c?c==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.setAttribute("data-theme",dk?"light":"dark");try{localStorage.setItem("np-theme",dk?"light":"dark")}catch(e){}toast(dk?"☀️ Mode Fresh Mint":"🌙 Mode Midnight Emerald")}
 try{var th=localStorage.getItem("np-theme");if(th)document.documentElement.setAttribute("data-theme",th)}catch(e){}
 function head(){var all=D.pk.reduce(function(a,p){return a+pt(p).s},0);
- return '<header><div class="hl"><div class="logo mono">N</div><div><h2>Nabung Poket</h2><p class="mono">Total Aset: '+rp(all)+'</p><p style="font-size:11.5px;font-weight:600;color:var(--mut);margin-top:2px;cursor:pointer" onclick="acc()">👤 '+esc(U?U.email||"":"")+' ▾</p></div></div><div class="hl"><button class="chip" onclick="toast(\'🔥 Streak \'+streak()+\' hari berturut-turut!\')">🔥 '+streak()+'h</button><button class="ib" onclick="bk()">'+CS+'</button><button class="ib" onclick="theme()">🌓</button></div></header>'}
-function nav(){var n=[["poket","💳","Poket"],["analitik","📊","Analitik"],["selesai","✅","Selesai"]];
+ var ey='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>'+(HID?'<path d="M3 3l18 18"/>':'')+'</svg>';
+ return '<header><div class="hl"><div class="av">N</div><div class="tt"><h2>Nabung Poket</h2><p class="tot mono">Total Aset: '+rp(all)+'</p><p class="acct" onclick="acc()">👤 '+esc(U?U.email||"":"")+' ▾ <span id="cs">'+CS+'</span></p></div></div><div class="hl" style="gap:8px"><button class="ib" onclick="toast(\'🔥 Streak \'+streak()+\' hari berturut-turut!\')">🔥<i class="bd">'+streak()+'</i></button><button class="ib" onclick="eye()">'+ey+'</button><button class="ib" onclick="theme()">🎨</button></div></header>'}
+function nav(){var n=[["poket","👛","Poket"],["analitik","📊","Analitik"],["selesai","✅","Selesai"]];
  var el=document.getElementById("nav");el.style.display=(det||!U)?"none":"grid";
  el.innerHTML=n.map(function(x){return'<button class="'+(tab===x[0]?"on":"")+'" onclick="go(\''+x[0]+'\')"><span>'+x[1]+'</span>'+x[2]+'</button>'}).join("")}
 function go(t){tab=t;det=null;render()}
@@ -113,20 +131,21 @@ function render(){nav();var a=document.getElementById("app");if(!U)return a.inne
  if(det)return a.innerHTML=detail();
  if(!D.pk.length)return a.innerHTML=head()+onboard();
  a.innerHTML=head()+(tab==="poket"?tPoket():tab==="analitik"?tAnal():tSel())}
+function donut(p){var tot=0;p.items.forEach(function(i){tot+=Math.max(0,sd(i))});var r=40,C=2*Math.PI*r,o=0,g="";
+ if(tot>0)p.items.forEach(function(i){var v=Math.max(0,sd(i));if(!v)return;var l=v/tot*C,gap=Math.min(3,l*.2);g+='<circle cx="55" cy="55" r="'+r+'" fill="none" stroke="'+tm(i.th).c+'" stroke-width="14" stroke-dasharray="'+Math.max(0,l-gap)+' '+(C-l+gap)+'" stroke-dashoffset="'+(-o)+'" transform="rotate(-90 55 55)"/>';o+=l});
+ return '<svg class="ringw" viewBox="0 0 110 110"><circle cx="55" cy="55" r="50" fill="#ffffff12" stroke="#ffffff30"/><circle cx="55" cy="55" r="'+r+'" fill="none" stroke="#ffffff26" stroke-width="14"/>'+g+'<circle cx="55" cy="55" r="31" fill="#ffffff12" stroke="#ffffff30"/></svg>'}
 function tPoket(){var p=cp(),t=pt(p);
  var h='<div class="pills">'+D.pk.map(function(q){var x=pt(q);return'<button class="pill '+(q.id===p.id?"on":"")+'" onclick="D.cur=\''+q.id+'\';sv();render()"><b>'+esc(q.name)+'</b><span class="mono">'+jt(x.s)+' / '+jt(x.t)+'</span></button>'}).join("")+'<button class="pill add" onclick="cr(\'poket\')">+ Poket Baru</button></div>';
- h+='<div class="hero"><div class="t"><div><span class="tag">POKET INDUK</span> <span class="sm">'+p.items.length+' Pos Aktif</span><h3>'+esc(p.name)+'</h3></div><span class="pc mono">'+t.pc+'%</span></div>'+
- '<div class="sm" style="margin-top:10px">Total Saldo Terkumpul</div><div class="big mono">'+rp(t.s)+'</div><div class="sm mono">/ Target '+rp(t.t)+'</div>'+
- '<div class="row sm" style="margin-top:10px"><span>Komposisi Saldo per Pos</span><span>Kurang '+jt(t.k)+'</span></div><div class="stack">'+p.items.map(function(i){return'<i style="width:'+(t.t?sd(i)/t.t*100:0)+'%;background:'+tm(i.th).c+'"></i>'}).join("")+'</div>'+
+ h+='<div class="hero"><div class="hr1"><div><span class="tag">POKET INDUK</span> <span class="sm">'+p.items.length+' Pos Aktif</span></div><b class="pc mono">'+t.pc+'%</b></div><h3>'+esc(p.name)+'</h3><div class="hm"><div style="min-width:0"><div class="sm">Total Saldo Terkumpul</div><div class="big mono">'+rp(t.s)+'</div><div class="sm mono">/ Target '+rp(t.t)+'</div></div>'+donut(p)+'</div>'+
+ '<div class="row sm" style="margin-top:14px"><span>Komposisi Saldo per Pos</span><span>Kurang '+jt(t.k)+'</span></div><div class="stack">'+p.items.filter(function(i){return sd(i)>0}).map(function(i){return'<i style="width:'+(t.t?sd(i)/t.t*100:0)+'%;background:'+tm(i.th).c+'"></i>'}).join("")+'</div>'+
  '<div class="leg">'+p.items.map(function(i){return'<span><s style="background:'+tm(i.th).c+'"></s>'+esc(i.name)+' ('+jt(sd(i))+')</span>'}).join("")+'</div>'+
- '<div class="two"><button class="bw" onclick="tx(\''+p.id+'\',\''+(p.items[0]?p.items[0].id:"")+'\',\'in\')">+ Setor ke Pos</button><button class="bg" onclick="cr(\'pos\')">+ Tambah Pos</button></div></div>';
+ '<div class="two"><button class="gb" onclick="tx(\''+p.id+'\',\''+(p.items[0]?p.items[0].id:"")+'\',\'in\')">＋ Setor ke Pos</button><button class="gb" onclick="cr(\'pos\')">+ Tambah Pos</button></div></div>';
  h+='<h4>Rincian Pos dalam '+esc(p.name)+'</h4><p class="sub">Setiap setoran pos otomatis menambah saldo Poket</p>';
  if(!p.items.length)h+='<div class="card empty">Belum ada Pos di poket ini</div>';
  p.items.forEach(function(s){var m=tm(s.th),pc=pp(s),k=Math.max(0,s.target-sd(s)),dy=Math.ceil(k/dl(s)),sh=t.s?Math.round(sd(s)/t.s*100):0;
-  h+='<div class="pos" onclick="op(\''+p.id+'\',\''+s.id+'\')"><div class="pr"><div class="pl"><div class="em" style="background:'+m.c+'26">'+m.e+'</div><div style="min-width:0"><h5>'+esc(s.name)+'<span class="por">'+sh+'% porsi</span></h5><div class="mut">Target: <b class="mono">'+rp(s.target)+'</b></div></div></div><button class="setor" onclick="event.stopPropagation();tx(\''+p.id+'\',\''+s.id+'\',\'in\')">+ Setor</button></div>'+
-  '<div class="row" style="margin-top:12px"><span class="mut">Terkumpul: <b class="mono" style="color:var(--tx);font-size:14px">'+rp(sd(s))+'</b></span><b class="mono" style="color:var(--em);font-size:13px">'+pc+'%</b></div><div class="bar"><i style="width:'+Math.max(pc,3)+'%;background:linear-gradient(90deg,'+m.c+','+m.c2+')"></i></div>'+
-  '<div class="ft"><span>Kurang: <b style="color:var(--tx)" class="mono">'+jt(k)+'</b></span><b class="mono">'+(dy?rp(dy)+"/hari":"Tercapai 🎉")+'</b></div></div>'});
- h+='<div class="two" style="margin-top:6px"><button class="mut" style="padding:10px" onclick="editPk()">✏️ Ubah nama poket</button><button class="mut" style="padding:10px;color:var(--dan)" onclick="delPk()">🗑️ Hapus poket</button></div>';
+  h+='<div class="pos" onclick="op(\''+p.id+'\',\''+s.id+'\')"><div class="pr"><div class="pl"><div class="em" style="background:'+m.c+'22">'+m.e+'</div><div style="min-width:0"><div><h5>'+esc(s.name)+'</h5><span class="por">'+sh+'% porsi</span></div><div class="tg">Target: <b class="mono" style="color:var(--tx)">'+rp(s.target)+'</b></div></div></div><button class="setor" onclick="event.stopPropagation();tx(\''+p.id+'\',\''+s.id+'\',\'in\')">+ Setor</button></div>'+
+  '<div class="tk"><span><small>Terkumpul: </small><b class="mono">'+rp(sd(s))+'</b></span><span class="pcs mono">'+pc+'%</span></div><div class="bar"><i style="width:'+Math.max(pc,3)+'%;background:linear-gradient(90deg,'+m.c+','+m.c2+')"></i></div><div class="ft"><span>Kurang: <b style="color:var(--tx)" class="mono">'+jt(k)+'</b></span><b class="mono">'+(dy?rp(dy)+"/hari":"Tercapai 🎉")+'</b></div></div>'});
+ h+='<div class="lk"><button onclick="editPk()">✏️ Ubah nama poket</button><button style="color:var(--dan)" onclick="delPk()">🗑️ Hapus poket</button></div>';
  return h}
 function tAnal(){var p=cp(),t=pt(p);
  return '<div class="card"><div class="row"><b style="font-size:15px">Komposisi '+esc(p.name)+'</b><b class="mono" style="color:var(--em);font-size:13px">'+rp(t.s)+'</b></div><p class="sub" style="margin-top:3px">Kontribusi tiap pos terhadap saldo poket</p>'+
@@ -162,14 +181,14 @@ function savePos(){var n=document.getElementById("cn").value.trim().toUpperCase(
  var p=P(document.getElementById("cp").value),s={id:uid(),name:n,th:cth,target:t,dl:d,h:i?[H(i,TODAY,"Setoran awal pos")]:[]};p.items.push(s);D.cur=p.id;sv();cm();det=null;tab="poket";render();toast("✅ Pos "+n+" ditambahkan")}
 function savePk(){var n=document.getElementById("pn").value.trim().toUpperCase();if(!n){alert("Isi nama poket");return}var p={id:uid(),name:n,desc:document.getElementById("pd").value,items:[]};D.pk.push(p);D.cur=p.id;sv();cm();det=null;tab="poket";render();toast("🎉 "+n+" berhasil dibuat")}
 function tx(pid,sid,mode){var p=P(pid);if(!p.items.length){toast("⚠️ Tambahkan pos dulu");cr("pos");return}txS={p:pid,m:mode};
- om('<div class="row"><div><b style="font-size:16px">'+(mode==="in"?"Setor ke Pos Tabungan":"Tarik Dana dari Pos")+'</b><div style="font-size:12px;color:var(--em);font-weight:700">'+esc(p.name)+'</div></div><button class="ib" onclick="cm()">✕</button></div><label>Pilih Pos</label><select id="xs" onchange="xh()">'+p.items.map(function(i){return'<option value="'+i.id+'"'+(i.id===sid?" selected":"")+'>'+esc(i.name)+' ('+jt(sd(i))+')</option>'}).join("")+'</select><p id="xhn" class="mut" style="margin-top:5px"></p><label>Nominal (Rp)</label><input id="xa" inputmode="numeric" oninput="fmt(this)" placeholder="500.000" style="font-size:18px" class="mono"><div class="qs">'+[1e5,5e5,1e6,25e5].map(function(v){return'<button onclick="setX('+v+')">'+(mode==="in"?"+":"−")+jt(v).replace("Rp","")+'</button>'}).join("")+'</div><label>Tanggal</label><input id="xd" type="date" value="'+TODAY+'"><label>Catatan</label><input id="xn" value="'+(mode==="in"?"Setoran tabungan":"Penarikan dana")+'"><button class="pri" style="margin-top:16px;'+(mode==="out"?"background:var(--dan);color:#fff":"")+'" onclick="doTx()">'+(mode==="in"?"Konfirmasi Setoran":"Konfirmasi Penarikan")+'</button>');xh()}
+ om('<div class="row"><div><b style="font-size:16px">'+(mode==="in"?"Setor ke Pos Tabungan":"Tarik Dana dari Pos")+'</b><div style="font-size:12px;color:var(--em);font-weight:700">'+esc(p.name)+'</div></div><button class="ib" onclick="cm()">✕</button></div><label>Pilih Pos</label><select id="xs" onchange="xh()">'+p.items.map(function(i){return'<option value="'+i.id+'"'+(i.id===sid?" selected":"")+'>'+esc(i.name)+' ('+jt(sd(i))+')</option>'}).join("")+'</select><p id="xhn" class="mut" style="margin-top:5px"></p><label>Nominal (Rp)</label><input id="xa" inputmode="numeric" oninput="fmt(this)" placeholder="500.000" style="font-size:18px" class="mono"><div class="qs">'+[1e5,5e5,1e6,25e5].map(function(v){return'<button onclick="setX('+v+')">'+(mode==="in"?"+":"−")+(v>=1e6?(v/1e6)+" Jt":(v/1e3)+"rb")+'</button>'}).join("")+'</div><label>Tanggal</label><input id="xd" type="date" value="'+TODAY+'"><label>Catatan</label><input id="xn" value="'+(mode==="in"?"Setoran tabungan":"Penarikan dana")+'"><button class="pri" style="margin-top:16px;'+(mode==="out"?"background:var(--dan);color:#fff":"")+'" onclick="doTx()">'+(mode==="in"?"Konfirmasi Setoran":"Konfirmasi Penarikan")+'</button>');xh()}
 function xh(){var p=P(txS.p),s=p.items.find(function(i){return i.id===document.getElementById("xs").value});document.getElementById("xhn").textContent="Saldo "+s.name+": "+rp(sd(s))+" / Target "+rp(s.target)}
 function doTx(){var p=P(txS.p),s=p.items.find(function(i){return i.id===document.getElementById("xs").value}),a=num("xa");if(!a){alert("Isi nominal");return}
  if(txS.m==="out"&&a>sd(s)){toast("⚠️ Saldo pos tidak mencukupi");return}
  s.h.push({id:uid(),t:txS.m,a:a,d:document.getElementById("xd").value||TODAY,n:document.getElementById("xn").value.trim()});sv();cm();render();
  toast(txS.m==="in"?"✅ +"+jt(a)+" ke "+s.name+" (Total poket: "+jt(pt(p).s)+")":"💸 −"+jt(a)+" ditarik dari "+s.name)}
 function bk(){var j=JSON.stringify(D);
- om('<div class="row"><b style="font-size:16px">💾 Cadangan Data</b><button class="ib" onclick="cm()">✕</button></div><div class="card" style="margin-top:10px;padding:12px"><div class="mut">Masuk sebagai</div><b style="font-size:14px">'+esc(U?U.email||"":"")+'</b><p class="sub" style="margin:6px 0 10px">☁️ Data tersimpan otomatis di akunmu, aman walau browser dihapus.</p><button class="out" style="width:100%" onclick="logout()">Keluar</button></div><p class="sub">Cadangan manual tambahan (opsional):</p><label>1. Simpan cadangan</label><textarea id="bt" readonly rows="3" style="width:100%;padding:10px;border-radius:14px;border:1px solid var(--bd);background:var(--card2);color:var(--tx);font-size:11.5px" class="mono">'+esc(j)+'</textarea><div class="two" style="margin-top:8px"><button class="pri" onclick="cpb()">Salin kode</button><button class="pri" style="background:var(--card);color:var(--tx);border:1px solid var(--bd);box-shadow:none" onclick="dlb()">Unduh file</button></div><p class="sub" style="margin-top:8px">Tempel kodenya ke Catatan, Google Keep, atau kirim ke WhatsApp diri sendiri.</p><label>2. Pulihkan dari cadangan</label><textarea id="bi" rows="3" placeholder="Tempel kode cadangan di sini" style="width:100%;padding:10px;border-radius:14px;border:1px solid var(--bd);background:var(--card2);color:var(--tx);font-size:11.5px" class="mono"></textarea><input id="bf" type="file" accept=".json,.txt" style="margin-top:8px" onchange="rdf(this)"><button class="pri" style="margin-top:12px" onclick="rst()">Pulihkan Data</button>');
+ om('<div class="row"><b style="font-size:16px">💾 Cadangan Data</b><button class="ib" onclick="cm()">✕</button></div><p class="sub" style="margin-top:8px">Salinan data tambahan di luar cloud, berguna untuk pindah akun atau berjaga-jaga.</p><label>1. Simpan cadangan</label><textarea id="bt" readonly rows="3" style="width:100%;padding:10px;border-radius:14px;border:1px solid var(--bd);background:var(--card2);color:var(--tx);font-size:11.5px" class="mono">'+esc(j)+'</textarea><div class="two" style="margin-top:8px"><button class="pri" onclick="cpb()">Salin kode</button><button class="pri" style="background:var(--card);color:var(--tx);border:1px solid var(--bd);box-shadow:none" onclick="dlb()">Unduh file</button></div><p class="sub" style="margin-top:8px">Tempel kodenya ke Catatan, Google Keep, atau kirim ke WhatsApp diri sendiri.</p><label>2. Pulihkan dari cadangan</label><textarea id="bi" rows="3" placeholder="Tempel kode cadangan di sini" style="width:100%;padding:10px;border-radius:14px;border:1px solid var(--bd);background:var(--card2);color:var(--tx);font-size:11.5px" class="mono"></textarea><input id="bf" type="file" accept=".json,.txt" style="margin-top:8px" onchange="rdf(this)"><button class="pri" style="margin-top:12px" onclick="rst()">Pulihkan Data</button>');
  try{localStorage.setItem("np-lastbk",String(Date.now()))}catch(e){}}
 function cpb(){var t=document.getElementById("bt");t.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}
  if(!ok&&navigator.clipboard){navigator.clipboard.writeText(t.value).then(function(){toast("✅ Kode disalin")},function(){toast("Tahan teks lalu pilih Salin")});return}
@@ -180,11 +199,12 @@ function rst(){try{var o=JSON.parse(document.getElementById("bi").value.trim());
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
 var firebaseConfig={apiKey:"AIzaSyAOEQUPLOcFWtecrCMWmHvPvXNjq3-Yoic",authDomain:"nabung-poket.firebaseapp.com",projectId:"nabung-poket",storageBucket:"nabung-poket.firebasestorage.app",messagingSenderId:"761117209402",appId:"1:761117209402:web:67ffd896a8afd43969d603"};
 var U=null,CS="⏳",db,auth,saveT,loaded=false,ready=false;
-function setCS(v){CS=v;var b=document.querySelector('[onclick="bk()"]');if(b)b.textContent=v}
+function setCS(v){CS=v;var b=document.getElementById("cs");if(b)b.textContent=v}
 function loginView(){if(!ready)return '<div class="empty" style="padding-top:40vh">Memuat…</div>';
  return '<div style="min-height:85vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px"><div class="logo mono" style="width:72px;height:72px;font-size:34px;border-radius:24px">N</div><h2 style="font-size:24px">Nabung Poket</h2><p class="mut" style="max-width:290px;line-height:1.6">Masuk dengan Google supaya data tabunganmu tersimpan aman di cloud dan tetap ada walau browser dihapus.</p><button class="pri" style="max-width:300px" onclick="login()">Masuk dengan Google</button></div>'}
 function login(){var p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});auth.signInWithPopup(p).catch(function(e){if(e.code==="auth/popup-blocked"||e.code==="auth/operation-not-supported-in-this-environment")auth.signInWithRedirect(p);else if(e.code!=="auth/popup-closed-by-user"&&e.code!=="auth/cancelled-popup-request")toast("Gagal masuk: "+(e.code||e.message))})}
-function acc(){om('<div class="row"><b style="font-size:16px">👤 Akun</b><button class="ib" onclick="cm()">✕</button></div><div class="card" style="margin-top:12px"><div class="mut">Masuk sebagai</div><b style="font-size:15px">'+esc(U?U.email||"":"")+'</b><p class="sub" style="margin-top:6px">☁️ Data tersimpan di akun ini.</p></div><button class="pri" onclick="switchAcc()">Ganti / Masuk dengan Akun Google Lain</button><button class="out" style="width:100%;margin-top:10px" onclick="logout()">Keluar</button>')}
+function acc(){var st={"☁️":"☁️ Data tersimpan di cloud","⏳":"⏳ Sedang menyimpan…","⚠️":"⚠️ Belum tersinkron, cek koneksi"}[CS]||"";
+ om('<div class="row"><b style="font-size:17px">👤 Akun</b><button class="ib" onclick="cm()">✕</button></div><div class="card" style="margin-top:12px"><div class="mut">Masuk sebagai</div><b style="font-size:15px;word-break:break-all">'+esc(U?U.email||"":"")+'</b><p class="sub" style="margin:6px 0 0">'+st+'</p></div><button class="pri" onclick="switchAcc()">Ganti / Masuk dengan Akun Google Lain</button><button class="out" style="width:100%;margin-top:10px;color:var(--tx)" onclick="bk()">💾 Cadangan & Pulihkan Data</button><button class="out" style="width:100%;margin-top:10px" onclick="logout()">Keluar</button>')}
 function switchAcc(){auth.signOut().then(function(){try{localStorage.removeItem("nabungpoket");localStorage.removeItem("np-uid")}catch(e){}location.reload()})}
 function logout(){if(!confirm("Keluar dari akun? Data tetap aman di cloud."))return;auth.signOut().then(function(){try{localStorage.removeItem("nabungpoket")}catch(e){}location.reload()})}
 function cloudSave(now){if(!U||!loaded)return;setCS("⏳");clearTimeout(saveT);saveT=setTimeout(function(){db.collection("users").doc(U.uid).set({data:JSON.stringify(D),updated:firebase.firestore.FieldValue.serverTimestamp()}).then(function(){setCS("☁️")}).catch(function(){setCS("⚠️")})},now?0:500)}
